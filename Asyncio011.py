@@ -63,4 +63,41 @@ async def main():
     task2=asyncio.create_task(Greet1())
     await task1
     await task2
-asyncio.run(main())    
+asyncio.run(main()) 
+
+# Exactly! asyncio.create_task() does two things:
+# 1. Creates a Task object from a coroutine object.
+# 2. Schedules that Task to run on the currently running event loop.
+
+# import asyncio
+# async def task1():
+#     print("Task 1 started")
+#     await asyncio.sleep(3)
+#     print("Task 1 completed")
+# async def task2():
+#     print("Task 2 started")
+#     await asyncio.sleep(2)
+#     print("Task 2 completed")
+# async def task3():
+#     print("Task 3 started")
+#     await asyncio.sleep(1)
+#     print("Task 3 completed")
+# async def main():
+#     t1 = asyncio.create_task(task1())
+#     t2 = asyncio.create_task(task2())
+#     t3 = asyncio.create_task(task3())
+#     await t1
+#     await t2
+#     await t3
+# asyncio.run(main())
+
+#-----------------------------
+#-----------------------------
+#-----------------------------
+# asyncio.run() creates the event loop and schedules main().
+# main() creates three Task objects.
+# Each Task is scheduled on the event loop.
+# main() reaches await t1 and suspends.
+# The event loop executes the scheduled Tasks.
+# When one Task encounters await asyncio.sleep(), it suspends, allowing other ready Tasks to execute.
+# The event loop continues until all Tasks finish.
